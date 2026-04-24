@@ -1,0 +1,23 @@
+manifestVersion: 1
+
+build:
+  bash bin/build.sh
+
+start:
+  bash bin/start.sh
+
+package:
+  name: com.robonix.primitive.sensor.lidar3d.mid360
+  version: 0.1.0
+  vendor: syswonder
+  description: Livox MID360 LiDAR + built-in 6-axis IMU driver, publishes Livox CustomMsg + sensor_msgs/Imu.
+  license: Apache-2.0
+
+capabilities:
+  - name: robonix/primitive/sensor/lidar3d
+    definition: capabilities/lidar3d.v1.toml
+  - name: robonix/primitive/sensor/imu
+    definition: capabilities/imu.v1.toml
+
+depends:
+  - name: com.robonix.primitive.description.ranger_mini

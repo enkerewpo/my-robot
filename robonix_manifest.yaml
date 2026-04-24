@@ -1,0 +1,86 @@
+# Deployment manifest for the lab Ranger Mini robot (wheatfox stack).
+#
+# `rbnx` reads this file to know which packages live where, launches the
+# five system services (nexus/atlas/executor/pilot/liaison) + memory + vlm,
+# then brings up the declared primitives and services.
+#
+# Philosophy: every hardware capability lives under `primitive/`, scene
+# services under `service/`, agent skills under `skill/`, infrastructure
+# under `system/`. Full namespace words — no prm/skl/srv/sys abbreviations.
+
+name: ranger-lab-robot
+
+env:
+  LOG: INFO
+  ROS_DISTRO: humble
+  RMW_IMPLEMENTATION: rmw_cyclonedds_cpp
+
+# ── Infrastructure. rbnx launches these on startup. ──────────────────────
+system:
+  nexus: {}
+  atlas:
+    listen: 127.0.0.1:50051
+  executor:
+    listen: 127.0.0.1:50061
+  pilot:
+    listen: 127.0.0.1:50071
+    vlm_base_url: ${VLM_BASE_URL}
+    vlm_api_key:  ${VLM_API_KEY}
+    vlm_model:    ${VLM_MODEL}
+    vlm_api_format: openai
+  liaison:
+    listen: 127.0.0.1:50081
+  memory:       # system service, not a scene service
+    backend: sqlite
+    path: ${HOME}/.robonix/memory.db
+  vlm:          # system service — the VLM gRPC bridge pilot dials for cognition
+    upstream: ${VLM_BASE_URL}
+
+# ── Hardware capabilities — drivers. ─────────────────────────────────────
+primitive:
+  - package: com.robonix.primitive.description.ranger_mini
+    path: ./primitive/description
+    name: description
+    config:
+      urdf: ranger_mini.xacro
+
+  - package: com.robonix.primitive.sensor.lidar3d.mid360
+    path: ./primitive/sensor_lidar3d_mid360
+    name: lidar3d
+    config:
+      ip: 192.168.1.161
+      host_ip: 192.168.1.50
+      mounted_frame: livox_frame
+
+  - package: com.robonix.primitive.sensor.camera_rgbd.d435i
+    path: ./primitive/sensor_camera_rgbd_d435i
+    name: camera_front
+    config:
+      camera_name: camera_435i
+      rgb_profile: 640x360x30
+      enable_depth: true
+      enable_imu: false
+      mounted_frame: camera_435i_link
+
+  - package: com.robonix.primitive.base.ranger_mini
+    path: ./primitive/base_ranger_mini
+    name: base
+    config:
+      can_port: can0
+      base_frame: base_link
+
+# ── Scene / domain services. ─────────────────────────────────────────────
+service:
+  - package: com.robonix.service.slam.fastlio2
+    path: ./service/slam_fastlio2
+    name: slam
+    depends:
+      - description
+      - lidar3d
+    config:
+      map_dir: ${HOME}/.robonix/maps
+      publish_2d_grid: true
+      publish_scan_2d: true
+
+# ── Agent skills — empty for now; Phase A adds eb_* skills as an example. ─
+skill: []

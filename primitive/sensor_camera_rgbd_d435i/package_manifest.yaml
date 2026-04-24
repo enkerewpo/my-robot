@@ -1,0 +1,25 @@
+manifestVersion: 1
+
+build:
+  bash bin/build.sh
+
+start:
+  bash bin/start.sh
+
+package:
+  name: com.robonix.primitive.sensor.camera_rgbd.d435i
+  version: 0.1.0
+  vendor: syswonder
+  description: Intel RealSense D435i RGB-D camera driver (+ onboard IMU if enabled).
+  license: Apache-2.0
+
+capabilities:
+  - name: robonix/primitive/sensor/rgb
+    definition: capabilities/rgb.v1.toml
+  - name: robonix/primitive/sensor/depth
+    definition: capabilities/depth.v1.toml
+  - name: robonix/primitive/sensor/camera_info
+    definition: capabilities/camera_info.v1.toml
+
+depends:
+  - name: com.robonix.primitive.description.ranger_mini

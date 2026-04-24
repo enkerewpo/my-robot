@@ -1,0 +1,34 @@
+manifestVersion: 1
+
+build:
+  bash bin/build.sh
+
+start:
+  bash bin/start.sh
+
+package:
+  name: com.robonix.service.slam.fastlio2
+  version: 0.1.0
+  vendor: syswonder
+  description: FASTLIO2-based 3D LiDAR-Inertial SLAM with PGO loop closure, 2D grid + scan projections for Nav2.
+  license: MulanPSL-2.0
+
+capabilities:
+  - name: robonix/service/slam/lio_odom
+    definition: capabilities/lio_odom.v1.toml
+  - name: robonix/service/slam/world_cloud
+    definition: capabilities/world_cloud.v1.toml
+  - name: robonix/service/slam/occupancy_grid
+    definition: capabilities/occupancy_grid.v1.toml
+  - name: robonix/service/slam/scan_2d
+    definition: capabilities/scan_2d.v1.toml
+  - name: robonix/service/slam/save_map
+    definition: capabilities/save_map.v1.toml
+  - name: robonix/service/slam/status
+    definition: capabilities/status.v1.toml
+  - name: robonix/service/slam/switch_mode
+    definition: capabilities/switch_mode.v1.toml
+
+depends:
+  - name: com.robonix.primitive.description.ranger_mini
+  - name: com.robonix.primitive.sensor.lidar3d.mid360

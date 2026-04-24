@@ -1,0 +1,23 @@
+manifestVersion: 1
+
+build:
+  bash bin/build.sh
+
+start:
+  bash bin/start.sh
+
+package:
+  name: com.robonix.primitive.base.ranger_mini
+  version: 0.1.0
+  vendor: syswonder
+  description: AgileX Ranger Mini base — CAN-bus driver publishing wheel odom + accepting Twist commands.
+  license: Apache-2.0
+
+capabilities:
+  - name: robonix/primitive/base/odom
+    definition: capabilities/odom.v1.toml
+  - name: robonix/primitive/base/cmd
+    definition: capabilities/cmd.v1.toml
+
+depends:
+  - name: com.robonix.primitive.description.ranger_mini

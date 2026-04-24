@@ -1,0 +1,22 @@
+manifestVersion: 1
+
+build:
+  bash bin/build.sh
+
+start:
+  bash bin/start.sh
+
+package:
+  name: com.robonix.primitive.description.ranger_mini
+  version: 0.1.0
+  vendor: syswonder
+  description: Ranger Mini URDF + static TF chain (MID360 + D435i + chassis).
+  license: Apache-2.0
+
+capabilities:
+  - name: robonix/primitive/description/urdf
+    definition: capabilities/urdf.v1.toml
+  - name: robonix/primitive/description/tf_static
+    definition: capabilities/tf_static.v1.toml
+
+depends: []
